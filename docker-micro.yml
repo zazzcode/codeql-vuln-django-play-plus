@@ -1,0 +1,21 @@
+# Runs the micro image with embedded PostgreSQL and an nginx proxy.
+services:
+  vuln-proxy:
+    image: nginx
+    volumes:
+      - ./nginx.conf.micro:/etc/nginx/nginx.conf:ro
+      - ./static:/opt/app/vuln_django/static:ro
+    ports:
+      - "127.0.0.1:8020:8020"
+
+  vuln-django:
+    image: vuln_django:micro
+    build:
+      context: .
+      target: micro
+    network_mode: service:vuln-proxy
+    stop_grace_period: 25s
+    environment:
+      - DJANGO_SUPERUSER_USERNAME=admin
+      - DJANGO_SUPERUSER_PASSWORD=adminpassword
+      - DJANGO_SUPERUSER_EMAIL=admin@example.com

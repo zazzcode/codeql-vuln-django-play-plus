@@ -1,0 +1,13 @@
+# Build the dev stage of the Dockerfile, and run it with local ports.
+version: '3.7'
+
+services:
+  vuln-django:
+    image: vuln_django
+    build:
+      context: .
+      target: dev
+    ports:
+      - "127.0.0.1:${SERVER_PORT:-8020}:8020"
+    entrypoint:
+      - /opt/app/start-server.sh

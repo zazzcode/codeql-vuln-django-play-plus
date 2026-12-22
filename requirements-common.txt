@@ -1,0 +1,17 @@
+gunicorn==23.0.0
+psycopg[binary]>=3.2.2,<4
+django-request-logging==0.7.5
+djangorestframework==3.18.3
+Faker==15.3.4
+coverage==7.6.12
+flake8==7.1.2
+pixeltable-pgserver==0.7.2
+Markdown==3.11.4
+Jinja2==3.1.6
+playwright==1.66.0
+requests==2.32.3
+PyYAML==6.0.2
+lxml==6.0.2
+grpcio==1.86.1
+grpcio-tools==1.86.1
+protobuf==7.37.1

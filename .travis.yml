@@ -1,0 +1,33 @@
+branches:
+  only:
+    - main
+    - /^travis.*$/
+
+language: generic
+
+env:
+  global:
+    - APP_ENV='Travis CI'
+
+services:
+  - docker
+
+jobs:
+  include:
+    - stage: build-and-test
+      name: Build and Test
+      env:
+        - APP_ID='d023acb5-c8d4-426d-a572-148bfea653b4'
+        - ENV='Travis CI'
+        - APP_HOST='http://vuln-proxy:8020'
+      script:
+        - scripts/build-and-run.sh
+        - >-
+          docker compose --file docker-micro.yml exec -T vuln-django
+          setpriv --reuid=www-data --regid=www-data --init-groups
+          python scripts/run_local.py test polls
+      after_success:
+        - docker-compose --file docker-micro.yml --file docker-micro-scan.yml up --abort-on-container-exit
+        - docker-compose --file docker-micro.yml --file docker-micro-scan.yml down
+      after_failure:
+        - docker-compose --file docker-micro.yml --file docker-micro-scan.yml down
